@@ -1,0 +1,190 @@
+\documentclass[12pt, a4paper]{article}
+
+% --- ENCODING (оставляем только один раз!) ---
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+
+% --- PACKAGES ---
+\usepackage[top=2cm, bottom=2cm, left=2.5cm, right=1.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{indentfirst}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{listings}
+
+\setlength{\parindent}{1.25cm}
+\onehalfspacing
+
+% --- COLORS ---
+\definecolor{pink}{RGB}{200,0,120}
+\definecolor{blue}{RGB}{0,0,180}
+
+% --- LISTINGS SETTINGS ---
+\lstset{
+    language=Java,
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{blue}\bfseries,
+    stringstyle=\color{red},
+    commentstyle=\color{green!50!black},
+    numbers=left,
+    numberstyle=\tiny,
+    stepnumber=1,
+    numbersep=8pt,
+    showstringspaces=false,
+    breaklines=true,
+    breakatwhitespace=true,
+    frame=single,
+    tabsize=4,
+    captionpos=b
+}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+
+\textbf{Санкт-Петербургский Национальный Исследовательский Университет ИТМО}\\
+\textbf{Факультет Программной Инженерии и Компьютерной Техники}
+
+\vspace{2cm}
+
+\includegraphics[width=0.4\textwidth]{ITMOLogo.png}
+
+\vspace{3cm}
+
+{\Large
+Вариант №28697\\[0.4em]
+Лабораторная работа №5\\[0.4em]
+По дисциплине Программирование\\[0.4em]
+}
+
+\vfill
+
+\begin{flushright}
+Выполнил студент:\\
+Эллити Мохамед Эмад Ахмед Авад\\[1em]
+
+Группы:\\ P3131 \\[1em]
+
+Преподаватель:\\
+Бобрусь Александр Владимирович\\
+Гаврилов Антон Валерьевич
+\end{flushright}
+
+\vspace{2cm}
+
+Санкт-Петербург 2026 г.
+
+\end{titlepage}
+
+\newpage
+
+\section{Текст задания}
+
+\subsection{Разработанная программа должна удовлетворять следующим требованиям}
+\begin{itemize}
+\item Класс, коллекцией экземпляров которого управляет программа, должен реализовывать сортировку по умолчанию.
+\item Все требования к полям класса (указанные в виде комментариев) должны быть выполнены.
+\item Для хранения необходимо использовать коллекцию типа \textcolor{pink}{\texttt{java.util.PriorityQueue}}.
+\item При запуске приложения коллекция должна автоматически заполняться значениями из файла.
+\item Имя файла должно передаваться программе с помощью переменная окружения.
+\item Данные должны храниться в файле в формате \textcolor{pink}{XML}.
+\item Чтение данных из файла необходимо реализовать с помощью класса \textcolor{pink}{\texttt{java.io.InputStreamReader}}.
+\item Запись данных в файл необходимо реализовать с помощью класса \textcolor{pink}{\texttt{java.io.BufferedWriter}}.
+\item Все классы в программе должны быть задокументированы в формате javadoc.
+\item Программа должна корректно работать с неправильными данными (ошибки пользовательского ввода, отсутсвие прав доступа к файлу и т.п.).
+\end{itemize}
+
+\newpage
+
+\subsection{В интерактивном режиме программа должна поддерживать выполнение следующих команд}
+\begin{itemize}
+\item \textcolor{blue}{help} : вывести справку по доступным командам
+\item \textcolor{blue}{info} : вывести в стандартный поток вывода информацию о коллекции (тип, дата инициализации, количество элементов и т.д.)
+\item \textcolor{blue}{show} : вывести в стандартный поток вывода все элементы коллекции в строковом представлении
+\item \textcolor{blue}{add \{element\}} : добавить новый элемент в коллекцию
+\item \textcolor{blue}{update id \{element\}} : обновить значение элемента коллекции, id которого равен заданному
+\item \textcolor{blue}{remove\_by\_id id} : удалить элемент из коллекции по его id
+\item \textcolor{blue}{clear} : очистить коллекцию
+\item \textcolor{blue}{save} : сохранить коллекцию в файл
+\item \textcolor{blue}{execute\_script file\_name} : считать и исполнить скрипт из указанного файла. В скрипте содержатся команды в таком же виде, в котором они вводит пользователь в интерактивном режиме.
+\item \textcolor{blue}{exit} : завершить программу (без сохранения в файл)
+\item \textcolor{blue}{head} : вывести первый элемент коллекции
+\item \textcolor{blue}{remove\_head} : вывести первый элемент коллекции и удалить его
+\item \textcolor{blue}{remove\_lower \{element\}} : удалить из коллекции все элементы, меньшие, чем заданный
+\item \textcolor{blue}{sum\_of\_number\_of\_participants} : вывести сумму значений поля numberOfParticipants для всех элементов коллекции
+\item \textcolor{blue}{filter\_starts\_with\_name name} : вывести элементы, значение поля name которых начинается с заданной подстроки
+\item \textcolor{blue}{print\_unique\_number\_of\_participants} : вывести уникальные значения поля numberOfParticipants всех элементов в коллекции
+\end{itemize}
+
+\newpage
+
+\subsection{Формат ввода команд}
+\begin{itemize}
+\item Все аргументы команды, являющиеся стандартными типами данных (примитивные типы, классы-оболочки, String, классы для хранения дат), должны вводиться в той же строке, что и имя команды.
+\item Все составные типы данных (объекты классов, хранящиеся в коллекции) должны вводиться по одному полю в строку.
+\item При вводе составных типов данных пользователю должно показываться приглашение к вводу, содержащее имя поля (например, "Введите дату рождения:")
+\item Если поле является enum'ом, то вводится имя одной из его констант (при этом список констант должен быть предварительно выведен).
+\item При некорректном пользовательском вводе (введена строка, не являющаяся именем константы в enum'е; введена строка вместо числа; введённое число не входит в указанные границы и т.п.) должно быть показано сообщение об ошибке и предложено повторить ввод поля.
+\item Для ввода значений null использовать пустую строку.
+\item Поля с комментарием "Значение этого поля должно генерироваться автоматически" не должны вводиться пользователем вручную при добавлении.
+\end{itemize}
+
+\newpage
+
+\subsection{Описание хранимых в коллекции классов}
+\begin{lstlisting}
+public class MusicBand {
+    private Integer id;
+    private String name;
+    private Coordinates coordinates;
+    private java.time.ZonedDateTime creationDate;
+    private long numberOfParticipants;
+    private long albumsCount;
+    private MusicGenre genre;
+    private Person frontMan;
+}
+
+class Coordinates {
+    private double x;
+    private Long y;
+}
+
+class Person {
+    private String name;
+    private java.time.LocalDate birthday;
+    private String passportID;
+    private Color hairColor;
+    private Location location;
+}
+
+class Location {
+    private Float x;
+    private Long y;
+    private Integer z;
+}
+
+enum MusicGenre {
+    PSYCHEDELIC_CLOUD_RAP,
+    JAZZ,
+    SOUL,
+    BLUES;
+}
+
+enum Color {
+    RED,
+    BLACK,
+    WHITE;
+}
+\end{lstlisting}
+
+\newpage
+\section{Исходный код программы.}
+\href{https://github.com/mohamedellithyyyy/Music-Band-Manager/tree/main/app/src}{GitHub Repository: Lab5 -  Music Band Manager (src)}
+\section{Диаграмма классов реализованной объектной модели.}
+\href{https://github.com/mohamedellithyyyy/Music-Band-Manager/blob/main/docs/uml.png}{UML-диаграмма классов проекта}
+\section{Вывод}
+Во время выполнения данной лабораторной работы я освоил работу с различными структурами данных в Java и файлами, а также углубил знания в области объектно-ориентированного программирования. Я изучил параметризованные типы, wildcard-параметры и инструмент javadoc.
+\end{document}
