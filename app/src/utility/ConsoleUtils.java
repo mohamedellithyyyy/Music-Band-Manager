@@ -1,0 +1,109 @@
+package utility;
+
+import models.MusicBand;
+import java.util.List;
+
+/**
+ * The type Console utils.
+ */
+public class ConsoleUtils {
+
+    /**
+     * Print.
+     *
+     * @param message the message
+     */
+    public static void print(String message) {
+        System.out.println(message);
+    }
+
+    /**
+     * Print error.
+     *
+     * @param message the message
+     */
+    public static void printError(String message) {
+        System.out.println("Error: " + message);
+    }
+
+    /**
+     * Print success.
+     *
+     * @param message the message
+     */
+    public static void printSuccess(String message) {
+        System.out.println("Success: " + message);
+    }
+
+    /**
+     * Print band.
+     *
+     * @param band the band
+     */
+    public static void printBand(MusicBand band) {
+        System.out.println(band.toString());
+    }
+
+    /**
+     * Print bands table.
+     *
+     * @param bands the bands
+     */
+    public static void printBandsTable(List<MusicBand> bands) {
+        if (bands.isEmpty()) {
+            System.out.println("Collection is empty");
+            return;
+        }
+        String line = "+----+----------------------+----------------------+----------+---------+-----------+----------------------+";
+        System.out.println(line);
+        System.out.printf("| %-3s| %-21s| %-21s| %-9s| %-8s| %-10s| %-21s|%n",
+                "ID", "Name", "Genre", "Albums", "Parts", "FrontMan", "CreationDate");
+        System.out.println(line);
+        for (MusicBand b : bands) {
+            System.out.printf("| %-3d| %-21s| %-21s| %-9d| %-8d| %-10s| %-21s|%n",
+                    b.getId(),
+                    truncate(b.getName(), 21),
+                    b.getGenre() == null ? "null" : truncate(b.getGenre().toString(), 21),
+                    b.getAlbumsCount(),
+                    b.getNumberOfParticipants(),
+                    truncate(b.getFrontMan().getName(), 10),
+                    truncate(b.getCreationDate().toLocalDate().toString(), 21)
+            );
+        }
+        System.out.println(line);
+        System.out.println("Total: " + bands.size() + " band(s)");
+    }
+
+    /**
+     * Print band full.
+     *
+     * @param b the b
+     */
+    public static void printBandFull(MusicBand b) {
+        System.out.println("┌─────────────────────────────────────────");
+        System.out.println("│ ID            : " + b.getId());
+        System.out.println("│ Name          : " + b.getName());
+        System.out.println("│ Genre         : " + (b.getGenre() == null ? "null" : b.getGenre()));
+        System.out.println("│ Participants  : " + b.getNumberOfParticipants());
+        System.out.println("│ Albums        : " + b.getAlbumsCount());
+        System.out.println("│ Creation Date : " + b.getCreationDate());
+        System.out.println("│ Coordinates   : x=" + b.getCoordinates().getX() + ", y=" + b.getCoordinates().getY());
+        System.out.println("│ FrontMan      : " + b.getFrontMan().getName());
+        System.out.println("│   Birthday    : " + b.getFrontMan().getBirthday());
+        System.out.println("│   PassportID  : " + b.getFrontMan().getPassportID());
+        System.out.println("│   HairColor   : " + (b.getFrontMan().getHairColor() == null ? "null" : b.getFrontMan().getHairColor()));
+        if (b.getFrontMan().getLocation() != null) {
+            System.out.println("│   Location    : x=" + b.getFrontMan().getLocation().getX()
+                    + ", y=" + b.getFrontMan().getLocation().getY()
+                    + ", z=" + b.getFrontMan().getLocation().getZ());
+        } else {
+            System.out.println("│   Location    : null");
+        }
+        System.out.println("└─────────────────────────────────────────");
+    }
+
+    private static String truncate(String s, int max) {
+        if (s == null) return "null";
+        return s.length() <= max ? s : s.substring(0, max - 3) + "...";
+    }
+}
