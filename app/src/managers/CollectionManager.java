@@ -162,7 +162,7 @@ public class CollectionManager {
      */
     public List<MusicBand> filterStartsWith(String prefix) {
         return collection.stream()
-                .filter(b -> b.getName().startsWith(prefix))
+                .filter(b -> b.getName().toLowerCase().startsWith(prefix.toLowerCase()))
                 .collect(Collectors.toList());
     }
 

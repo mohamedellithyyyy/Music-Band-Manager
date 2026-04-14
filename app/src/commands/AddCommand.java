@@ -2,9 +2,10 @@ package commands;
 
 import managers.CollectionManager;
 import managers.InputManager;
+import models.MusicBand;
 
 /**
- * Command to add a new MusicBand to the collection.
+ * The type Add command.
  */
 public class AddCommand implements Command {
     private CollectionManager collectionManager;
@@ -23,8 +24,9 @@ public class AddCommand implements Command {
 
     @Override
     public void execute(String[] args) {
-        collectionManager.add(inputManager.readMusicBand());
-        System.out.println("Band added successfully");
+        MusicBand band = inputManager.readMusicBand();
+        collectionManager.add(band);
+        System.out.println("Band added successfully with ID: " + band.getId());
     }
 
     @Override

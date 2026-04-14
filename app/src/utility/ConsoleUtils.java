@@ -54,22 +54,47 @@ public class ConsoleUtils {
             System.out.println("Collection is empty");
             return;
         }
-        String line = "+----+----------------------+----------------------+----------+---------+-----------+----------------------+";
+
+        String line =
+                "+----+------------+----------------------+----------+-------+----------+------------+------------+------------+------------+------------+------------+";
+
         System.out.println(line);
-        System.out.printf("| %-3s| %-21s| %-21s| %-9s| %-8s| %-10s| %-21s|%n",
-                "ID", "Name", "Genre", "Albums", "Parts", "FrontMan", "CreationDate");
+
+        System.out.printf(
+                "| %-2s | %-10s | %-20s | %-8s | %-5s | %-8s | %-10s | %-10s | %-10s | %-10s | %-10s | %-10s |%n",
+                "ID", "Name", "Genre", "Albums", "Parts", "FrontMan", "Date",
+                "CoordX", "CoordY", "Birth", "PassID", "Loc(XY)"
+        );
+
         System.out.println(line);
+
         for (MusicBand b : bands) {
-            System.out.printf("| %-3d| %-21s| %-21s| %-9d| %-8d| %-10s| %-21s|%n",
+
+            String front = b.getFrontMan() != null ? b.getFrontMan().getName() : "null";
+            String loc = (b.getFrontMan().getLocation() == null)
+                    ? "null"
+                    : b.getFrontMan().getLocation().getX()
+                    + "," + b.getFrontMan().getLocation().getY();
+
+            System.out.printf(
+                    "| %-2d | %-10s | %-20s | %-8d | %-5d | %-8s | %-10s | %-10.1f | %-10d | %-10s | %-10s | %-10s |%n",
                     b.getId(),
-                    truncate(b.getName(), 21),
-                    b.getGenre() == null ? "null" : truncate(b.getGenre().toString(), 21),
+                    truncate(b.getName(), 10),
+                    truncate(String.valueOf(b.getGenre()), 20),
                     b.getAlbumsCount(),
                     b.getNumberOfParticipants(),
-                    truncate(b.getFrontMan().getName(), 10),
-                    truncate(b.getCreationDate().toLocalDate().toString(), 21)
+                    truncate(front, 8),
+                    b.getCreationDate().toLocalDate(),
+
+                    b.getCoordinates().getX(),
+                    b.getCoordinates().getY(),
+
+                    b.getFrontMan().getBirthday(),
+                    truncate(b.getFrontMan().getPassportID(), 10),
+                    truncate(loc, 10)
             );
         }
+
         System.out.println(line);
         System.out.println("Total: " + bands.size() + " band(s)");
     }

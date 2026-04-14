@@ -2,6 +2,7 @@ package commands;
 
 import managers.CollectionManager;
 import managers.InputManager;
+import models.MusicBand;
 
 /**
  * The type Remove lower command.
@@ -23,12 +24,25 @@ public class RemoveLowerCommand implements Command {
 
     @Override
     public void execute(String[] args) {
-        collectionManager.removeLower(inputManager.readMusicBand());
-        System.out.println("Bands removed successfully");
+        if (collectionManager.size() == 0) {
+            System.out.println("Collection is empty. Nothing to remove.");
+            return;
+        }
+
+        MusicBand inputBand = inputManager.readMusicBand();
+        int beforeSize = collectionManager.size();
+        collectionManager.removeLower(inputBand);
+        int removed = beforeSize - collectionManager.size();
+
+        if (removed == 0) {
+            System.out.println("No bands were lower than the given element.");
+        } else {
+            System.out.println("Removed " + removed + " band(s) successfully.");
+        }
     }
 
     @Override
     public String getDescription() {
-        return "Remove all bands lower than given";
+        return "Remove all bands lower than the given element";
     }
 }

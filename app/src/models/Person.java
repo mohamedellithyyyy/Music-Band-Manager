@@ -33,7 +33,7 @@ public class Person {
     /**
      * Gets name.
      *
-     * @return Name
+     * @return the name
      */
     public String getName() {return name;}
 

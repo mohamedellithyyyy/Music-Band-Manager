@@ -8,11 +8,10 @@ import java.io.*;
  * The type File manager.
  */
 public class FileManager {
-    /** Path to the data file from environment variable. */
     private String filePath;
 
     /**
-     * Constructs a FileManager using the MUSIC_FILE environment variable.
+     * Instantiates a new File manager.
      */
     public FileManager() {
         this.filePath = System.getenv("MUSIC_FILE");
@@ -22,9 +21,9 @@ public class FileManager {
     }
 
     /**
-     * Reads the file and returns its content as a String.
+     * Read string.
      *
-     * @return file content as String
+     * @return the string
      */
     public String read() {
         try {
@@ -47,9 +46,9 @@ public class FileManager {
     }
 
     /**
-     * Writes the given content to the file.
+     * Write.
      *
-     * @param content the content to write
+     * @param content the content
      */
     public void write(String content) {
         try {

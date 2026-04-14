@@ -1,250 +1,227 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <musicBands>
   <musicBand>
-    <id>4</id>
-    <name>Blues Brothers</name>
-    <coordinates>
-      <x>77.7</x>
-      <y>100</y>
-    </coordinates>
-    <creationDate>2022-06-20T11:00+02:00[Europe/Paris]</creationDate>
-    <numberOfParticipants>2</numberOfParticipants>
-    <albumsCount>5</albumsCount>
-    <genre>BLUES</genre>
-    <frontMan>
-      <name>Jake Blues</name>
-      <birthday>1955-08-14</birthday>
-      <passportID>GH1122334</passportID>
-      <hairColor>BLACK</hairColor>
-      <location>
-        <x>3.0</x>
-        <y>10</y>
-        <z>1</z>
-      </location>
-    </frontMan>
-  </musicBand>
-  <musicBand>
-    <id>8</id>
-    <name>Rap Gods</name>
-    <coordinates>
-      <x>90.0</x>
-      <y>350</y>
-    </coordinates>
-    <creationDate>2018-03-22T16:00+01:00[Europe/Paris]</creationDate>
-    <numberOfParticipants>2</numberOfParticipants>
-    <albumsCount>4</albumsCount>
-    <genre>PSYCHEDELIC_CLOUD_RAP</genre>
-    <frontMan>
-      <name>Kendrick Lamar</name>
-      <birthday>1987-06-17</birthday>
-      <passportID>OP7788990</passportID>
-      <hairColor>BLACK</hairColor>
-      <location>
-        <x>9.0</x>
-        <y>35</y>
-        <z>7</z>
-      </location>
-    </frontMan>
-  </musicBand>
-  <musicBand>
-    <id>7</id>
-    <name>Jazz Quartet</name>
-    <coordinates>
-      <x>33.3</x>
-      <y>175</y>
-    </coordinates>
-    <creationDate>2019-07-19T12:00+02:00[Europe/Paris]</creationDate>
-    <numberOfParticipants>4</numberOfParticipants>
-    <albumsCount>6</albumsCount>
-    <genre>JAZZ</genre>
-    <frontMan>
-      <name>Miles Davis</name>
-      <birthday>1926-05-26</birthday>
-      <passportID>MN3344556</passportID>
-      <hairColor>BLACK</hairColor>
-      <location>
-        <x>4.0</x>
-        <y>12</y>
-        <z>6</z>
-      </location>
-    </frontMan>
-  </musicBand>
-  <musicBand>
-    <id>5</id>
-    <name>Cloud Nine</name>
-    <coordinates>
-      <x>55.5</x>
-      <y>250</y>
-    </coordinates>
-    <creationDate>2021-09-05T15:00+02:00[Europe/Paris]</creationDate>
-    <numberOfParticipants>3</numberOfParticipants>
-    <albumsCount>2</albumsCount>
-    <genre>PSYCHEDELIC_CLOUD_RAP</genre>
-    <frontMan>
-      <name>Travis Scott</name>
-      <birthday>1991-04-30</birthday>
-      <passportID>IJ5566778</passportID>
-      <hairColor>BLACK</hairColor>
-      <location>
-        <x>8.0</x>
-        <y>30</y>
-        <z>2</z>
-      </location>
-    </frontMan>
-  </musicBand>
-  <musicBand>
-    <id>11</id>
-    <name>4</name>
+    <id>1</id>
+    <name>TOTI</name>
     <coordinates>
       <x>2.0</x>
-      <y>2</y>
+      <y>1</y>
     </coordinates>
-    <creationDate>2026-03-31T18:47:35.180040+03:00[Europe/Moscow]</creationDate>
-    <numberOfParticipants>2</numberOfParticipants>
-    <albumsCount>2</albumsCount>
-    <genre>JAZZ</genre>
+    <creationDate>2026-04-13T22:30:13.322848+03:00[Europe/Moscow]</creationDate>
+    <numberOfParticipants>1</numberOfParticipants>
+    <albumsCount>1</albumsCount>
+    <genre>PSYCHEDELIC_CLOUD_RAP</genre>
     <frontMan>
-      <name>2</name>
-      <birthday>2002-01-22</birthday>
-      <passportID>3232</passportID>
+      <name>Lithium</name>
+      <birthday>2000-11-29</birthday>
+      <passportID>A123456789</passportID>
       <hairColor>RED</hairColor>
     </frontMan>
   </musicBand>
   <musicBand>
     <id>6</id>
-    <name>The Soulmates</name>
+    <name>Sharmoofers</name>
     <coordinates>
-      <x>-10.0</x>
-      <y>400</y>
+      <x>60.0</x>
+      <y>180</y>
     </coordinates>
-    <creationDate>2020-12-01T08:00+01:00[Europe/Paris]</creationDate>
-    <numberOfParticipants>6</numberOfParticipants>
-    <albumsCount>10</albumsCount>
-    <genre>SOUL</genre>
-    <frontMan>
-      <name>Marvin Gaye</name>
-      <birthday>1939-04-02</birthday>
-      <passportID>KL9900112</passportID>
-      <hairColor>BLACK</hairColor>
-      <location>
-        <x>6.0</x>
-        <y>25</y>
-        <z>4</z>
-      </location>
-    </frontMan>
-  </musicBand>
-  <musicBand>
-    <id>1</id>
-    <name>Pink Floyd</name>
-    <coordinates>
-      <x>123.45</x>
-      <y>200</y>
-    </coordinates>
-    <creationDate>2024-03-10T12:30+01:00[Europe/Paris]</creationDate>
-    <numberOfParticipants>5</numberOfParticipants>
-    <albumsCount>15</albumsCount>
-    <genre>PSYCHEDELIC_CLOUD_RAP</genre>
-    <frontMan>
-      <name>David Gilmour</name>
-      <birthday>1946-03-06</birthday>
-      <passportID>AB1234567</passportID>
-      <hairColor>BLACK</hairColor>
-      <location>
-        <x>10.5</x>
-        <y>20</y>
-        <z>5</z>
-      </location>
-    </frontMan>
-  </musicBand>
-  <musicBand>
-    <id>2</id>
-    <name>Jazz Masters</name>
-    <coordinates>
-      <x>-50.0</x>
-      <y>300</y>
-    </coordinates>
-    <creationDate>2023-11-01T09:00+01:00[Europe/Paris]</creationDate>
-    <numberOfParticipants>7</numberOfParticipants>
-    <albumsCount>8</albumsCount>
-    <genre>JAZZ</genre>
-    <frontMan>
-      <name>John Coltrane</name>
-      <birthday>1926-09-23</birthday>
-      <passportID>CD7654321</passportID>
-      <hairColor>BLACK</hairColor>
-      <location>
-        <x>5.0</x>
-        <y>15</y>
-        <z>3</z>
-      </location>
-    </frontMan>
-  </musicBand>
-  <musicBand>
-    <id>9</id>
-    <name>Blue Note</name>
-    <coordinates>
-      <x>-30.0</x>
-      <y>50</y>
-    </coordinates>
-    <creationDate>2017-11-11T13:00+01:00[Europe/Paris]</creationDate>
+    <creationDate>2026-04-13T22:35+03:00[Europe/Moscow]</creationDate>
     <numberOfParticipants>3</numberOfParticipants>
-    <albumsCount>7</albumsCount>
+    <albumsCount>2</albumsCount>
     <genre>BLUES</genre>
     <frontMan>
-      <name>B.B. King</name>
-      <birthday>1925-09-16</birthday>
-      <passportID>QR1122334</passportID>
-      <hairColor>BLACK</hairColor>
+      <name>Mahmoud</name>
+      <birthday>1992-09-18</birthday>
+      <passportID>S99887</passportID>
+      <hairColor>RED</hairColor>
       <location>
-        <x>2.0</x>
-        <y>8</y>
+        <x>6.0</x>
+        <y>2</y>
         <z>1</z>
       </location>
     </frontMan>
   </musicBand>
   <musicBand>
-    <id>10</id>
-    <name>Soul Express</name>
+    <id>5</id>
+    <name>El Masryeen</name>
     <coordinates>
-      <x>15.0</x>
-      <y>433</y>
+      <x>27.0</x>
+      <y>305</y>
     </coordinates>
-    <creationDate>2016-05-30T08:00+02:00[Europe/Paris]</creationDate>
-    <numberOfParticipants>8</numberOfParticipants>
-    <albumsCount>12</albumsCount>
+    <creationDate>2026-04-13T22:34+03:00[Europe/Moscow]</creationDate>
+    <numberOfParticipants>4</numberOfParticipants>
+    <albumsCount>6</albumsCount>
     <genre>SOUL</genre>
     <frontMan>
-      <name>James Brown</name>
-      <birthday>1933-05-03</birthday>
-      <passportID>ST5566778</passportID>
+      <name>Hany</name>
+      <birthday>1975-03-01</birthday>
+      <passportID>M44556</passportID>
+      <hairColor>BLACK</hairColor>
+      <location>
+        <x>3.0</x>
+        <y>3</y>
+        <z>3</z>
+      </location>
+    </frontMan>
+  </musicBand>
+  <musicBand>
+    <id>2</id>
+    <name>Cairokee</name>
+    <coordinates>
+      <x>10.0</x>
+      <y>120</y>
+    </coordinates>
+    <creationDate>2026-04-13T22:31:10+03:00[Europe/Moscow]</creationDate>
+    <numberOfParticipants>5</numberOfParticipants>
+    <albumsCount>4</albumsCount>
+    <genre>BLUES</genre>
+    <frontMan>
+      <name>Amir</name>
+      <birthday>1990-05-10</birthday>
+      <passportID>C56789</passportID>
+      <hairColor>BLACK</hairColor>
+      <location>
+        <x>1.0</x>
+        <y>2</y>
+        <z>3</z>
+      </location>
+    </frontMan>
+  </musicBand>
+  <musicBand>
+    <id>8</id>
+    <name>Black Theama</name>
+    <coordinates>
+      <x>70.0</x>
+      <y>400</y>
+    </coordinates>
+    <creationDate>2026-04-13T22:37+03:00[Europe/Moscow]</creationDate>
+    <numberOfParticipants>3</numberOfParticipants>
+    <albumsCount>3</albumsCount>
+    <genre>BLUES</genre>
+    <frontMan>
+      <name>Mahmoud</name>
+      <birthday>1993-04-05</birthday>
+      <passportID>B55667</passportID>
       <hairColor>BLACK</hairColor>
       <location>
         <x>7.0</x>
-        <y>28</y>
-        <z>5</z>
+        <y>3</y>
+        <z>2</z>
       </location>
     </frontMan>
   </musicBand>
   <musicBand>
     <id>3</id>
-    <name>Soul Vibes</name>
+    <name>Wust El Balad</name>
     <coordinates>
-      <x>0.0</x>
-      <y>150</y>
+      <x>33.0</x>
+      <y>210</y>
     </coordinates>
-    <creationDate>2025-01-15T18:45+01:00[Europe/Paris]</creationDate>
-    <numberOfParticipants>4</numberOfParticipants>
+    <creationDate>2026-04-13T22:32+03:00[Europe/Moscow]</creationDate>
+    <numberOfParticipants>6</numberOfParticipants>
+    <albumsCount>4</albumsCount>
+    <genre>JAZZ</genre>
+    <frontMan>
+      <name>Hany</name>
+      <birthday>1985-08-22</birthday>
+      <passportID>W11223</passportID>
+      <hairColor>BLACK</hairColor>
+      <location>
+        <x>2.0</x>
+        <y>3</y>
+        <z>1</z>
+      </location>
+    </frontMan>
+  </musicBand>
+  <musicBand>
+    <id>7</id>
+    <name>Autostrad</name>
+    <coordinates>
+      <x>12.0</x>
+      <y>250</y>
+    </coordinates>
+    <creationDate>2026-04-13T22:36+03:00[Europe/Moscow]</creationDate>
+    <numberOfParticipants>6</numberOfParticipants>
+    <albumsCount>3</albumsCount>
+    <genre>PSYCHEDELIC_CLOUD_RAP</genre>
+    <frontMan>
+      <name>Omar</name>
+      <birthday>1991-06-30</birthday>
+      <passportID>A33221</passportID>
+      <hairColor>BLACK</hairColor>
+      <location>
+        <x>2.0</x>
+        <y>4</y>
+        <z>5</z>
+      </location>
+    </frontMan>
+  </musicBand>
+  <musicBand>
+    <id>10</id>
+    <name>Rewind Egypt</name>
+    <coordinates>
+      <x>18.0</x>
+      <y>190</y>
+    </coordinates>
+    <creationDate>2026-04-13T22:39+03:00[Europe/Moscow]</creationDate>
+    <numberOfParticipants>8</numberOfParticipants>
     <albumsCount>3</albumsCount>
     <genre>SOUL</genre>
     <frontMan>
-      <name>Aretha Franklin</name>
-      <birthday>1942-03-25</birthday>
-      <passportID>EF9988776</passportID>
+      <name>Youssef</name>
+      <birthday>1995-07-12</birthday>
+      <passportID>R77881</passportID>
       <hairColor>WHITE</hairColor>
       <location>
-        <x>12.3</x>
-        <y>45</y>
-        <z>9</z>
+        <x>2.0</x>
+        <y>5</y>
+        <z>1</z>
+      </location>
+    </frontMan>
+  </musicBand>
+  <musicBand>
+    <id>9</id>
+    <name>Cairo Jazz Collective</name>
+    <coordinates>
+      <x>25.0</x>
+      <y>275</y>
+    </coordinates>
+    <creationDate>2026-04-13T22:38+03:00[Europe/Moscow]</creationDate>
+    <numberOfParticipants>12</numberOfParticipants>
+    <albumsCount>5</albumsCount>
+    <genre>JAZZ</genre>
+    <frontMan>
+      <name>Ahmed</name>
+      <birthday>1980-01-20</birthday>
+      <passportID>J90909</passportID>
+      <hairColor>BLACK</hairColor>
+      <location>
+        <x>3.0</x>
+        <y>2</y>
+        <z>4</z>
+      </location>
+    </frontMan>
+  </musicBand>
+  <musicBand>
+    <id>4</id>
+    <name>Eftekasat</name>
+    <coordinates>
+      <x>15.0</x>
+      <y>98</y>
+    </coordinates>
+    <creationDate>2026-04-13T22:33+03:00[Europe/Moscow]</creationDate>
+    <numberOfParticipants>7</numberOfParticipants>
+    <albumsCount>3</albumsCount>
+    <genre>JAZZ</genre>
+    <frontMan>
+      <name>Amr</name>
+      <birthday>1988-02-14</birthday>
+      <passportID>E77889</passportID>
+      <hairColor>WHITE</hairColor>
+      <location>
+        <x>5.0</x>
+        <y>1</y>
+        <z>2</z>
       </location>
     </frontMan>
   </musicBand>

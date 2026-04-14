@@ -2,8 +2,6 @@ package utility;
 
 import exceptions.FileLoadException;
 import models.*;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 import org.w3c.dom.*;
 import javax.xml.parsers.*;
 import java.io.InputStreamReader;
@@ -101,6 +99,9 @@ public class XmlParser {
                 String creationDateStr = getTag(el, "creationDate");
                 if (creationDateStr == null) throw new FileLoadException("Missing creationDate");
                 ZonedDateTime creationDate = ZonedDateTime.parse(creationDateStr);
+                if (creationDate.isAfter(ZonedDateTime.now())) {
+                    throw new FileLoadException("creationDate cannot be in the future: " + creationDateStr);
+                }
 
                 String participantsStr = getTag(el, "numberOfParticipants");
                 if (participantsStr == null) throw new FileLoadException("Missing numberOfParticipants");
@@ -168,7 +169,6 @@ public class XmlParser {
         return collection;
     }
 
-    @org.jetbrains.annotations.NotNull
     private static String escapeXml(String s) {
         if (s == null) return "";
         return s.replace("&", "&amp;")
@@ -178,7 +178,7 @@ public class XmlParser {
                 .replace("'", "&apos;");
     }
 
-    private static @Nullable String getTag(@NotNull Element el, String tagName) {
+    private static String getTag( Element el, String tagName) {
         NodeList list = el.getElementsByTagName(tagName);
         if (list.getLength() == 0) return null;
         return list.item(0).getTextContent().trim();

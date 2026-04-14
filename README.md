@@ -1,106 +1,193 @@
-# Лабораторная работа #5
-## *Bариант*: *28697*
+# 🎵 Music Band Manager
 
-Реализовать консольное приложение, которое реализует управление коллекцией объектов в интерактивном режиме. В коллекции необходимо хранить объекты класса `MusicBand`, описание которого приведено ниже.
+A console-based Java application for managing a collection of music bands.  
+Supports interactive commands, XML persistence, and script execution.
 
-### Разработанная программа должна удовлетворять следующим требованиям:
+---
 
-- Класс, коллекцией экземпляров которого управляет программа, должен реализовывать сортировку по умолчанию.
-- Все требования к полям класса (указанные в виде комментариев) должны быть выполнены.
-- Для хранения необходимо использовать коллекцию типа `java.util.PriorityQueue`
-- При запуске приложения коллекция должна автоматически заполняться значениями из файла.
-- Имя файла должно передаваться программе с помощью: переменная окружения.
-- Данные должны храниться в файле в формате `xml`
-- Чтение данных из файла необходимо реализовать с помощью класса `java.io.InputStreamReader`
-- Запись данных в файл необходимо реализовать с помощью класса `java.io.BufferedWriter`
-- Все классы в программе должны быть задокументированы в формате javadoc.
-- Программа должна корректно работать с неправильными данными (ошибки пользовательского ввода, отсутсвие прав доступа к файлу и т.п.).
+## ✨ Features
 
-### В интерактивном режиме программа должна поддерживать выполнение следующих команд:
+- Add, update, remove music bands interactively
+- Persistent storage using XML
+- Script execution support (`execute_script`)
+- Collection management using `PriorityQueue`
+- Input validation and error handling
+- Recursive script protection
+- Multiple display formats (table & detailed view)
+- Statistics and filtering commands
 
-- `help` : вывести справку по доступным командам
-- `info` : вывести в стандартный поток вывода информацию о коллекции (тип, дата инициализации, количество элементов и т.д.)
-- `show` : вывести в стандартный поток вывода все элементы коллекции в строковом представлении
-- `add {element}` : добавить новый элемент в коллекцию
-- `update id {element}` : обновить значение элемента коллекции, id которого равен заданному
-- `remove_by_id id` : удалить элемент из коллекции по его id
-- `clear` : очистить коллекцию
-- `save` : сохранить коллекцию в файл
-- `execute_script file_name` : считать и исполнить скрипт из указанного файла. В скрипте содержатся команды в таком же виде, в котором их вводит пользователь в интерактивном режиме.
-- `exit` : завершить программу (без сохранения в файл)
-- `head` : вывести первый элемент коллекции
-- `remove_head `: вывести первый элемент коллекции и удалить его
-- `remove_lower {element} `: удалить из коллекции все элементы, меньшие, чем заданный
-- `sum_of_number_of_participants` : вывести сумму значений поля numberOfParticipants для всех элементов коллекции
-- `filter_starts_with_name name` : вывести элементы, значение поля name которых начинается с заданной подстроки
-- `print_unique_number_of_participants` : вывести уникальные значения поля numberOfParticipants всех элементов в коллекции
+---
 
-### Формат ввода команд:
+## 🛠️ Technologies
 
-- Все аргументы команды, являющиеся стандартными типами данных (примитивные типы, классы-оболочки, String, классы для хранения дат), должны вводиться в той же строке, что и имя команды.
-- Все составные типы данных (объекты классов, хранящиеся в коллекции) должны вводиться по одному полю в строку.
-- При вводе составных типов данных пользователю должно показываться приглашение к вводу, содержащее имя поля (например, "Введите дату рождения:")
-- Если поле является enum'ом, то вводится имя одной из его констант (при этом список констант должен быть предварительно выведен).
-- При некорректном пользовательском вводе (введена строка, не являющаяся именем константы в enum'е; введена строка вместо числа; введённое число не входит в указанные границы и т.п.) должно быть показано сообщение об ошибке и предложено повторить ввод поля.
-- Для ввода значений null использовать пустую строку.
-- Поля с комментарием "Значение этого поля должно генерироваться автоматически" не должны вводиться пользователем вручную при добавлении.
+- Java 17+
+- DOM XML Parser
+- Collections Framework (`PriorityQueue`, `HashSet`)
+- CLI-based architecture
 
-### Описание хранимых в коллекции классов:
+---
 
-```java
-public class MusicBand {
-    private Integer id; //Поле не может быть null, Значение поля должно быть больше 0, Значение этого поля должно быть уникальным, Значение этого поля должно генерироваться автоматически
-    private String name; //Поле не может быть null, Строка не может быть пустой
-    private Coordinates coordinates; //Поле не может быть null
-    private java.time.ZonedDateTime creationDate; //Поле не может быть null, Значение этого поля должно генерироваться автоматически
-    private long numberOfParticipants; //Значение поля должно быть больше 0
-    private long albumsCount; //Значение поля должно быть больше 0
-    private MusicGenre genre; //Поле может быть null
-    private Person frontMan; //Поле не может быть null
+## 🚀 Getting Started
+
+### 1. Build project
+
+```bash
+javac --release 17 -d out $(find app/src -name "*.java")
+
+
+⸻
+
+2. Create executable JAR
+
+echo "Main-Class: Main" > manifest.txt
+jar cfm MusicBandManager.jar manifest.txt -C out .
+
+
+⸻
+
+3. Run application
+
+export MUSIC_FILE="$(pwd)/data/bands.xml"
+java -jar MusicBandManager.jar
+
+
+⸻
+
+📁 Project Structure
+
+Music-Band-Manager/
+├── app/
+│   └── src/
+│       ├── commands/
+│       ├── exceptions/
+│       ├── managers/
+│       ├── models/
+│       ├── utility/
+│       └── Main.java
+├── data/
+│   └── bands.xml
+├── docs/
+│   └── javadoc/
+├── out/
+├── MusicBandManager.jar
+└── run.sh
+
+
+⸻
+
+🎮 Commands
+
+Command	Description
+help	Show available commands
+info	Show collection info
+show	Display all bands
+add	Add a new band
+update 	Update band by ID
+remove_by_id 	Remove band
+clear	Clear collection
+save	Save to XML
+execute_script 	Run script file
+exit	Exit application
+head	Show first element
+remove_head	Show & remove first element
+remove_lower	Remove elements lower than given
+sum_of_number_of_participants	Sum participants
+filter_starts_with_name 	Filter by name
+print_unique_number_of_participants	Show unique values
+
+
+⸻
+
+🧠 Architecture
+
+CLI Input
+   ↓
+CommandManager (routing)
+   ↓
+Command implementations
+   ↓
+CollectionManager (business logic)
+   ↓
+XML File storage
+
+
+⸻
+
+📦 Data Model
+
+MusicBand {
+    id: Integer
+    name: String
+    coordinates: Coordinates
+    creationDate: ZonedDateTime
+    numberOfParticipants: long
+    albumsCount: long
+    genre: MusicGenre
+    frontMan: Person
 }
-public class Coordinates {
-    private double x;
-    private Long y; //Максимальное значение поля: 433, Поле не может быть null
-}
-public class Person {
-    private String name; //Поле не может быть null, Строка не может быть пустой
-    private java.time.LocalDate birthday; //Поле не может быть null
-    private String passportID; //Строка не может быть пустой, Значение этого поля должно быть уникальным, Поле не может быть null
-    private Color hairColor; //Поле может быть null
-    private Location location; //Поле может быть null
-}
-public class Location {
-    private Float x; //Поле не может быть null
-    private Long y; //Поле не может быть null
-    private Integer z; //Поле не может быть null
-}
-public enum MusicGenre {
-    PSYCHEDELIC_CLOUD_RAP,
-    JAZZ,
-    SOUL,
-    BLUES;
-}
-public enum Color {
-    RED,
-    BLACK,
-    WHITE;
-}
-```
-### Отчёт по работе должен содержать:
-
-1. Текст задания.
-2. Диаграмма классов разработанной программы. 
-3. Исходный код программы. 
-4. Выводы по работе. 
 
 
-### Вопросы к защите лабораторной работы:
+⸻
 
-1. Коллекции. Сортировка элементов коллекции. Интерфейсы `java.util.Comparable` и `java.util.Comparator`. 
-2. Категории коллекций - списки, множества, очереди, отображения (словари). Интерфейсы `java.util.List`, `java.util.Set`, `java.util.Queue`,` java.util.Map `и их реализации. 
-3. Параметризованные типы. Создание параметризуемых классов. Wildcard-параметры. 
-4. Классы-оболочки. Назначение, область применения, преимущества и недостатки. Автоупаковка и автораспаковка. 
-5. Потоки ввода-вывода в Java. Байтовые и символьные потоки. "Цепочки" потоков (Stream Chains). 
-6. Работа с файлами в Java. Класс `java.io.File. `
-7. Пакет `java.nio` - назначение, основные классы и интерфейсы. 
-8. Утилита `javadoc`. Особенности автоматического документирования кода в Java.
+🔒 Validation Rules
+	•	name must not be empty
+	•	coordinates.y ≤ 433
+	•	numberOfParticipants > 0
+	•	albumsCount > 0
+	•	birthday must not be in the future
+	•	creationDate must not be in the future
+	•	passportID must be unique
+
+⸻
+
+⚡ Highlights
+	•	Script execution with recursion protection
+	•	Robust XML parsing and validation
+	•	Modular command system
+	•	Clean CLI interface
+	•	Extendable architecture
+
+⸻
+
+🧪 Run Script Mode
+
+execute_script script.txt
+
+
+⸻
+
+👤 Author
+
+Maintained by a Java developer 🚀
+
+---
+
+# 🔥 What changed (important)
+
+### ❌ Removed:
+- “ITMO”
+- “Lab 5”
+- semester references
+- university upload instructions
+- helios steps
+
+### ✔ Added:
+- professional tone
+- product-style description
+- cleaner structure
+- GitHub-ready formatting
+- reusable wording
+
+---
+
+# 💡 If you want next level upgrade
+
+I can also help you:
+
+🔥 [add badges (Java version, build status)](chatgpt://followup-prompt?start_index=3807&end_index=3846)  
+🔥 [add screenshots of CLI](chatgpt://followup-prompt?start_index=3851&end_index=3873)  
+🔥 [make “demo GIF” section](chatgpt://followup-prompt?start_index=3878&end_index=3901)  
+🔥 [write GitHub description + tags](chatgpt://followup-prompt?start_index=3906&end_index=3937)  
+🔥 [improve repo name + branding](chatgpt://followup-prompt?start_index=3942&end_index=3970)  
+
+Just tell me 👍

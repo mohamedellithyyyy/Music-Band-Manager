@@ -2,6 +2,7 @@ package commands;
 
 import managers.CollectionManager;
 import models.MusicBand;
+import utility.ConsoleUtils;
 
 /**
  * The type Remove head command.
@@ -20,16 +21,17 @@ public class RemoveHeadCommand implements Command {
 
     @Override
     public void execute(String[] args) {
-        MusicBand band = collectionManager.removeHead();
-        if (band == null) {
-            System.out.println("Collection is empty");
+        if (collectionManager.size() == 0) {
+            System.out.println("Collection is empty. Nothing to remove.");
             return;
         }
-        System.out.println("Removed: " + band);
+        MusicBand band = collectionManager.removeHead();
+        System.out.println("Removed head element:");
+        ConsoleUtils.printBandFull(band);
     }
 
     @Override
     public String getDescription() {
-        return "Show and remove first element";
+        return "Remove and display the first element of the collection";
     }
 }

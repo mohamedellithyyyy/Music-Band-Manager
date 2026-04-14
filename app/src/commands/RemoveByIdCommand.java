@@ -37,6 +37,6 @@ public class RemoveByIdCommand implements Command {
 
     @Override
     public String getDescription() {
-        return "Remove band by id";
+        return "Remove band by id. Usage: remove_by_id <id>";
     }
 }

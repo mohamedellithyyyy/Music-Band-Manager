@@ -18,14 +18,24 @@ public class HelpCommand implements Command {
     }
 
     @Override
+
     public void execute(String[] args) {
-        for (Map.Entry<String, Command> entry : commands.entrySet()) {
-            System.out.println(entry.getKey() + " - " + entry.getValue().getDescription());
+        if (args.length > 0) {
+            Command cmd = commands.get(args[0].toLowerCase());
+            if (cmd == null) {
+                System.out.println("Unknown command: " + args[0]);
+            } else {
+                System.out.println(args[0] + " - " + cmd.getDescription());
+            }
+            return;
         }
+        commands.entrySet().stream()
+                .sorted(Map.Entry.comparingByKey())
+                .forEach(e -> System.out.println(e.getKey() + " - " + e.getValue().getDescription()));
     }
 
     @Override
     public String getDescription() {
-        return "Show available commands";
+        return "Show available commands. Usage: help [command_name]";
     }
 }

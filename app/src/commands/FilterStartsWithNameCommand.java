@@ -6,7 +6,7 @@ import models.MusicBand;
 import java.util.List;
 
 /**
- * The type Filter starts with name command.
+ * Command to filter bands by name prefix.
  */
 public class FilterStartsWithNameCommand implements Command {
     private CollectionManager collectionManager;
@@ -36,6 +36,6 @@ public class FilterStartsWithNameCommand implements Command {
 
     @Override
     public String getDescription() {
-        return "Filter bands by name prefix";
+        return "Filter bands by name prefix. Usage: filter_starts_with_name <prefix>";
     }
 }

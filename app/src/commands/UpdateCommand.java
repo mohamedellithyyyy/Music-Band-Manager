@@ -42,6 +42,6 @@ public class UpdateCommand implements Command {
 
     @Override
     public String getDescription() {
-        return "Update band by id";
+        return "Update band by id. Usage: update <id>";
     }
 }
