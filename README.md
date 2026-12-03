@@ -1,120 +1,103 @@
-# 🎵 Music Band Manager
+# Music Band Manager
 
-A console-based Java application for managing a collection of music bands.  
+A console-based Java application for managing a collection of music bands.
+
 Supports interactive commands, XML persistence, and script execution.
 
 ---
 
-## ✨ Features
+## Features
 
-- Add, update, remove music bands interactively
+- Add, update, and remove music bands interactively
 - Persistent storage using XML
 - Script execution support (`execute_script`)
 - Collection management using `PriorityQueue`
 - Input validation and error handling
 - Recursive script protection
-- Multiple display formats (table & detailed view)
+- Multiple display formats (table and detailed view)
 - Statistics and filtering commands
 
 ---
 
-## 🛠️ Technologies
+## Technologies
 
 - Java 17+
 - DOM XML Parser
 - Collections Framework (`PriorityQueue`, `HashSet`)
-- CLI-based architecture
+- Command-line interface (CLI)
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
-### 1. Build project
+### 1. Build the project
 
 ```bash
 javac --release 17 -d out $(find app/src -name "*.java")
+```
 
+### 2. Create an executable JAR
 
-⸻
-
-2. Create executable JAR
-
+```bash
 echo "Main-Class: Main" > manifest.txt
 jar cfm MusicBandManager.jar manifest.txt -C out .
+```
 
+### 3. Run the application
 
-⸻
-
-3. Run application
-
+```bash
 export MUSIC_FILE="$(pwd)/data/bands.xml"
 java -jar MusicBandManager.jar
+```
 
+---
 
-⸻
+## Available Commands
 
-📁 Project Structure
+| Command | Description |
+|---|---|
+| `help` | Show available commands |
+| `info` | Show collection information |
+| `show` | Display all bands |
+| `add` | Add a new band |
+| `update` | Update a band by ID |
+| `remove_by_id` | Remove a band by ID |
+| `clear` | Clear the collection |
+| `save` | Save the collection to XML |
+| `execute_script` | Execute commands from a script file |
+| `exit` | Exit the application |
+| `head` | Show the first element |
+| `remove_head` | Show and remove the first element |
+| `remove_lower` | Remove elements lower than the given one |
+| `sum_of_number_of_participants` | Calculate total participants |
+| `filter_starts_with_name` | Filter bands by name prefix |
+| `print_unique_number_of_participants` | Display unique participant counts |
 
-Music-Band-Manager/
-├── app/
-│   └── src/
-│       ├── commands/
-│       ├── exceptions/
-│       ├── managers/
-│       ├── models/
-│       ├── utility/
-│       └── Main.java
-├── data/
-│   └── bands.xml
-├── docs/
-│   └── javadoc/
-├── out/
-├── MusicBandManager.jar
-└── run.sh
+---
 
+## Architecture
 
-⸻
-
-🎮 Commands
-
-Command	Description
-help	Show available commands
-info	Show collection info
-show	Display all bands
-add	Add a new band
-update 	Update band by ID
-remove_by_id 	Remove band
-clear	Clear collection
-save	Save to XML
-execute_script 	Run script file
-exit	Exit application
-head	Show first element
-remove_head	Show & remove first element
-remove_lower	Remove elements lower than given
-sum_of_number_of_participants	Sum participants
-filter_starts_with_name 	Filter by name
-print_unique_number_of_participants	Show unique values
-
-
-⸻
-
-🧠 Architecture
-
+```text
 CLI Input
-   ↓
-CommandManager (routing)
-   ↓
-Command implementations
-   ↓
-CollectionManager (business logic)
-   ↓
-XML File storage
+    |
+    v
+CommandManager (Routing)
+    |
+    v
+Command Implementations
+    |
+    v
+CollectionManager (Business Logic)
+    |
+    v
+XML File Storage
+```
 
+---
 
-⸻
+## Data Model
 
-📦 Data Model
-
+```java
 MusicBand {
     id: Integer
     name: String
@@ -125,55 +108,36 @@ MusicBand {
     genre: MusicGenre
     frontMan: Person
 }
-
-
-⸻
-
-🔒 Validation Rules
-	•	name must not be empty
-	•	coordinates.y ≤ 433
-	•	numberOfParticipants > 0
-	•	albumsCount > 0
-	•	birthday must not be in the future
-	•	creationDate must not be in the future
-	•	passportID must be unique
-
-⸻
-
-⚡ Highlights
-	•	Script execution with recursion protection
-	•	Robust XML parsing and validation
-	•	Modular command system
-	•	Clean CLI interface
-	•	Extendable architecture
-
-⸻
-
-🧪 Run Script Mode
-
-execute_script script.txt
-
-
-⸻
-
-👤 Author
-
-Maintained by a Java developer 🚀
+```
 
 ---
 
-# 🔥 What changed (important)
+## Validation Rules
 
-### ❌ Removed:
-- “ITMO”
-- “Lab 5”
-- semester references
-- university upload instructions
-- helios steps
+- Name must not be empty.
+- Coordinates Y must be less than or equal to 433.
+- Number of participants must be greater than zero.
+- Albums count must be greater than zero.
+- Birthday must not be in the future.
+- Creation date must not be in the future.
+- Passport ID must be unique.
 
-### ✔ Added:
-- professional tone
-- product-style description
-- cleaner structure
-- GitHub-ready formatting
-- reusable wording
+---
+
+## Highlights
+
+- Script execution with recursion protection
+- Robust XML parsing and validation
+- Modular command system
+- Clean command-line interface
+- Extensible architecture
+
+---
+
+## Script Execution
+
+Execute commands from a script file:
+
+```bash
+execute_script script.txt
+```
